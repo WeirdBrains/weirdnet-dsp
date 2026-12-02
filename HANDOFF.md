@@ -2,6 +2,10 @@
 
 Running log for [weirdnet-dsp](https://github.com/WeirdBrains/weirdnet-dsp), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-02: released 0.2.0 and 0.2.1
+
+Released 0.2.0 (tag v0.2.0, the `stretch` feature, CI green on Linux, macOS and Windows with all features) and 0.2.1 (tag v0.2.1, release commit 7d3bd54), both on [crates.io](https://crates.io/crates/weirdnet-dsp/0.2.1) and [docs.rs](https://docs.rs/weirdnet-dsp/0.2.1). 0.2.1 fixes a real bug found while writing the duration plugin: Signalsmith Stretch returns silence for input shorter than about its latency (60 ms at 48 kHz), so drum hits stretched to nothing. Short input is now padded with silence, processed and cut back. Use 0.2.1, not 0.2.0, for stretch.
+
 ## 2026-12-02: the stretch module
 
 What changed: `stretch` behind the cargo feature `stretch` (off by default, so the crate stays pure Rust without it): `time_stretch` to an exact number of frames and `pitch_shift` keeping the length, over interleaved audio, on Signalsmith Stretch 0.1.3 (MIT; builds C++ with bindgen, so clang and libclang are needed). Whole-buffer calls that allocate, for worker threads. CI now also runs clippy and the tests with all features on Linux, macOS and Windows.
