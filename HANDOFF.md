@@ -2,6 +2,16 @@
 
 Running log for [weirdnet-dsp](https://github.com/WeirdBrains/weirdnet-dsp), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-02: released 0.1.0
+
+What changed: the first release with `scripts/weirdnet-release/run cut --first`. Release commit [`351839e`](https://github.com/WeirdBrains/weirdnet-dsp/commit/351839e5e978900f97d7acc0079899a9c035ef1b), tag [`v0.1.0`](https://github.com/WeirdBrains/weirdnet-dsp/releases/tag/v0.1.0), on [crates.io](https://crates.io/crates/weirdnet-dsp/0.1.0) and [docs.rs](https://docs.rs/weirdnet-dsp/0.1.0).
+
+Checks run: CI on the commit before the release (green on Linux, macOS and Windows), the release tool's checks (fmt, clippy `-D warnings`, tests, docs), `cargo publish` verification.
+
+Not tested: as in the seed entry.
+
+What's left and next: nothing for this release. [weirdnet-media](https://github.com/WeirdBrains/weirdnet-media) takes it as a dependency for its `waveform` module.
+
 ## 2026-12-02: seeded 0.1.0
 
 What changed: the first version of the crate, from the audio building blocks that [weirdnet-media](https://github.com/WeirdBrains/weirdnet-media) and the audio crates built on it need: `level` (dB and linear, peak, RMS), `fade` (linear, equal-power and smoothstep, in place on interleaved audio) and `biquad` (RBJ low-pass, high-pass, band-pass and peaking, `BiquadCoeffs::response_db`, `Biquad` and `MultiBiquad`). No dependencies. CI on Linux, macOS and Windows, with the vendored `weirdnet-release` (helpers 0.5.1).
