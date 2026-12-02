@@ -57,7 +57,21 @@ pub fn time_stretch(input: &[f32], channels: u16, sample_rate: u32, out_frames: 
     if input.is_empty() || out_frames == 0 {
         return Ok(Vec::new());
     }
-    let mut out = vec![0.0f32; out_frames * usize::from(channels)];
+    let ch = usize::from(channels);
+    let in_frames = input.len() / ch;
+    // The library gives silence for input shorter than about its latency, so a short sound is padded with silence to twice the latency, and
+    // the output is cut back to the length asked for (the padding stretches to silence at the end).
+    let min_frames = s.input_latency() * 2;
+    if in_frames < min_frames {
+        let mut padded = input.to_vec();
+        padded.resize(min_frames * ch, 0.0);
+        let total = (out_frames as f64 * min_frames as f64 / in_frames as f64).ceil() as usize;
+        let mut out = vec![0.0f32; total * ch];
+        s.exact(&padded, &mut out);
+        out.truncate(out_frames * ch);
+        return Ok(out);
+    }
+    let mut out = vec![0.0f32; out_frames * ch];
     s.exact(input, &mut out);
     Ok(out)
 }
@@ -73,8 +87,13 @@ pub fn pitch_shift(input: &[f32], channels: u16, sample_rate: u32, semitones: f6
         return Ok(Vec::new());
     }
     s.set_transpose_factor_semitones(semitones as f32, None);
-    let mut out = vec![0.0f32; input.len()];
-    s.exact(input, &mut out);
+    let ch = usize::from(channels);
+    let min_frames = s.input_latency() * 2; // as in `time_stretch`: a short sound is padded, then cut back
+    let mut padded = input.to_vec();
+    padded.resize(padded.len().max(min_frames * ch), 0.0);
+    let mut out = vec![0.0f32; padded.len()];
+    s.exact(&padded, &mut out);
+    out.truncate(input.len());
     Ok(out)
 }
 
@@ -129,6 +148,26 @@ mod tests {
         assert!((hz(&up) - 880.0).abs() < 16.0, "{}", hz(&up));
         let same = pitch_shift(&input, 1, RATE, 0.0, StretchQuality::Good).unwrap();
         assert!((hz(&same) - 440.0).abs() < 8.0);
+    }
+
+    #[test]
+    fn short_sounds_are_not_lost() {
+        for frames in [100usize, 480, 1_200, 2_400, 4_800] {
+            let input = tone(440.0, frames);
+            let out = time_stretch(&input, 1, RATE, frames * 5 / 4, StretchQuality::Good).unwrap();
+            assert_eq!(out.len(), frames * 5 / 4);
+            let (e_in, e_out): (f32, f32) = (input.iter().map(|s| s * s).sum(), out.iter().map(|s| s * s).sum());
+            let ratio = e_out / e_in;
+            assert!((0.8..1.6).contains(&ratio), "{frames} frames: energy ratio {ratio} (ideal 1.25)");
+        }
+    }
+
+    #[test]
+    fn a_short_sound_can_be_pitch_shifted() {
+        let input = tone(440.0, 1_200);
+        let out = pitch_shift(&input, 1, RATE, 5.0, StretchQuality::Good).unwrap();
+        assert_eq!(out.len(), input.len());
+        assert!(out.iter().fold(0.0f32, |m, s| m.max(s.abs())) > 0.2, "not silent");
     }
 
     #[test]

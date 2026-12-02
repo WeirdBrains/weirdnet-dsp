@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- `stretch`: a sound shorter than about 60 ms at 48 kHz came back silent from the library. Short input is now padded with silence for the processing and the output cut back, so `time_stretch` and `pitch_shift` keep their exact lengths and the sound.
+
 ## [0.2.0] - 2026-12-02
 
 ### Added
