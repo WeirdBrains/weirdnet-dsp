@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-02
+
 ### Added
 
 - `stretch` (cargo feature `stretch`, off by default): `time_stretch` to an exact number of frames and `pitch_shift` over interleaved audio, on the Signalsmith Stretch library (MIT). It builds C++ with bindgen, so clang and libclang must be installed.
