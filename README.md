@@ -5,6 +5,7 @@ Small, dependency-free DSP building blocks for [Weirdnet](https://net.weirdbrain
 - `level`: dB and linear conversion, peak and RMS.
 - `fade`: linear and equal-power fades in place on interleaved audio.
 - `biquad`: RBJ-cookbook biquads (low-pass, high-pass, band-pass, peaking) designed from a cutoff, Q and gain, with the exact frequency response (`BiquadCoeffs::response_db`) so a filter can be checked against its design. `Biquad` filters one channel; `MultiBiquad` filters interleaved audio with one state per channel.
+- `stretch` (cargo feature `stretch`, off by default): `time_stretch` to an exact number of frames and `pitch_shift` over interleaved audio, on the [Signalsmith Stretch](https://github.com/Signalsmith-Audio/signalsmith-stretch) library (MIT). It builds C++ with bindgen, so it needs clang and libclang.
 
 ```rust
 use weirdnet_dsp::{BiquadCoeffs, FilterKind, MultiBiquad};

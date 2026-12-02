@@ -3,6 +3,7 @@
 //!
 //! * [`level`]: dB and linear conversion, peak and RMS.
 //! * [`fade`]: fade curves and in-place fades on interleaved audio.
+//! * [`stretch`] (feature `stretch`): time stretch and pitch shift over Signalsmith Stretch.
 //! * [`biquad`]: RBJ-cookbook biquad filters (low-pass, high-pass, band-pass, peaking) with a frequency-response check.
 //!
 //! ```
@@ -18,6 +19,8 @@
 pub mod biquad;
 pub mod fade;
 pub mod level;
+#[cfg(feature = "stretch")]
+pub mod stretch;
 
 pub use biquad::{Biquad, BiquadCoeffs, DspError, FilterKind, MultiBiquad};
 pub use fade::{FadeCurve, fade_in, fade_out};

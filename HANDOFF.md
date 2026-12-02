@@ -2,6 +2,14 @@
 
 Running log for [weirdnet-dsp](https://github.com/WeirdBrains/weirdnet-dsp), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-02: the stretch module
+
+What changed: `stretch` behind the cargo feature `stretch` (off by default, so the crate stays pure Rust without it): `time_stretch` to an exact number of frames and `pitch_shift` keeping the length, over interleaved audio, on Signalsmith Stretch 0.1.3 (MIT; builds C++ with bindgen, so clang and libclang are needed). Whole-buffer calls that allocate, for worker threads. CI now also runs clippy and the tests with all features on Linux, macOS and Windows.
+
+Checks run: fmt, clippy `-D warnings` and tests with all features locally (five stretch tests: exact length and pitch kept at four lengths, stereo channels stay apart, pitch shift of an octave and zero, tiny, empty and bad input, same input same output), docs with `-D warnings`.
+
+Not tested: quality by ear (the P0 spike in the drum machine repo measured it on synthetic drums only), long buffers, and the build on macOS and Windows until CI says so.
+
 ## 2026-12-02: released 0.1.1
 
 What changed: a patch release of README fixes: the fade curves listed are linear and equal-power (smoothstep was listed by mistake in 0.1.0), and the license and Weird Brains are linked. Docs only; the code is unchanged. Release commit [`191495a`](https://github.com/WeirdBrains/weirdnet-dsp/commit/191495a94f091c2a419e7b8d2ab3701aaff04dec), tag [`v0.1.1`](https://github.com/WeirdBrains/weirdnet-dsp/releases/tag/v0.1.1), on [crates.io](https://crates.io/crates/weirdnet-dsp/0.1.1) and [docs.rs](https://docs.rs/weirdnet-dsp/0.1.1).
