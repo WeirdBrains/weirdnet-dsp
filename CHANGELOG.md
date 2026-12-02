@@ -7,5 +7,5 @@
 ### Added
 
 - `level`: dB and linear conversion, peak and RMS.
-- `fade`: linear, equal-power and smoothstep fades in place on interleaved audio.
+- `fade`: linear and equal-power fades in place on interleaved audio.
 - `biquad`: RBJ low-pass, high-pass, band-pass and peaking filters with `BiquadCoeffs::response_db`, `Biquad` and `MultiBiquad`.
