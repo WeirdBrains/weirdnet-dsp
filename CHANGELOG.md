@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-02
+
+### Fixed
+
+- README: the fade curves are linear and equal-power (smoothstep was listed by mistake); the license and Weird Brains are linked.
+
 ## [0.1.0] - 2026-12-02
 
 ### Added
