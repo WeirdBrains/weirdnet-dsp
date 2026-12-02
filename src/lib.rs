@@ -4,6 +4,16 @@
 //! * [`level`]: dB and linear conversion, peak and RMS.
 //! * [`fade`]: fade curves and in-place fades on interleaved audio.
 //! * [`biquad`]: RBJ-cookbook biquad filters (low-pass, high-pass, band-pass, peaking) with a frequency-response check.
+//!
+//! ```
+//! use weirdnet_dsp::{BiquadCoeffs, FilterKind, MultiBiquad};
+//!
+//! let coeffs = BiquadCoeffs::design(FilterKind::LowPass, 48_000, 1_000.0, std::f64::consts::FRAC_1_SQRT_2, 0.0)?;
+//! let mut filter = MultiBiquad::new(2, coeffs); // stereo, interleaved
+//! let mut block = vec![0.0f32; 512];
+//! filter.process_interleaved(&mut block);
+//! # Ok::<(), weirdnet_dsp::DspError>(())
+//! ```
 
 pub mod biquad;
 pub mod fade;
