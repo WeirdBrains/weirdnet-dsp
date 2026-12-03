@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-03
+
 ### Added
 
 - `resample`: a streaming resampler (`Resampler`) with a fine ratio trim (`set_trim`) for following another clock. No allocation after construction.
