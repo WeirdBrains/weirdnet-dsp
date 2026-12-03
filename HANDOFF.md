@@ -2,11 +2,13 @@
 
 Running log for [weirdnet-dsp](https://github.com/WeirdBrains/weirdnet-dsp), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
-## 2026-12-03: the resampler (SongNotes S2)
+## 2026-12-03: 0.3.0 released (the resampler, SongNotes S2)
+
+- Released 0.3.0 (tag v0.3.0) after green CI on c1b302c. On [crates.io](https://crates.io/crates/weirdnet-dsp/0.3.0).
 
 - What changed: `src/resample.rs`, `Resampler` (windowed sinc, 512 table phases, the kernel widened by 1/cutoff when going down; the position is kept as a whole index and a fraction, so moving the history never changes the rounding and the output does not depend on input chunking). `DspError::NoChannels` (a new variant: the next release is 0.3.0).
 - Checks: unit tests (1:1 passes through, chunking, tone accuracy at four rate pairs, aliasing, the trim) and `tests/resample_alloc.rs`.
-- Next: release 0.3.0 after green CI; weirdnet-audio-stream uses it for remote routes.
+- Next: weirdnet-audio-stream uses it for remote routes.
 
 ## 2026-12-02: released 0.2.0 and 0.2.1
 
