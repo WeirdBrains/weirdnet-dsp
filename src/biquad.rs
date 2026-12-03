@@ -29,12 +29,15 @@ pub enum DspError {
     InvalidQ(f64),
     /// A parameter is NaN or infinite.
     NotFinite(&'static str),
+    /// A channel count of zero.
+    NoChannels,
 }
 
 impl std::fmt::Display for DspError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             DspError::InvalidSampleRate => write!(f, "the sample rate must be above zero"),
+            DspError::NoChannels => write!(f, "there must be at least one channel"),
             DspError::CutoffOutOfRange { cutoff_hz, nyquist_hz } => {
                 write!(f, "the cutoff {cutoff_hz} Hz must be above 0 and below the Nyquist frequency {nyquist_hz} Hz")
             }

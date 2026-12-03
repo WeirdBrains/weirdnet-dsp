@@ -5,6 +5,7 @@
 //! * [`fade`]: fade curves and in-place fades on interleaved audio.
 //! * `stretch` (feature `stretch`): time stretch and pitch shift over Signalsmith Stretch.
 //! * [`biquad`]: RBJ-cookbook biquad filters (low-pass, high-pass, band-pass, peaking) with a frequency-response check.
+//! * [`resample`]: streaming sample-rate conversion (windowed sinc) with a fine ratio trim for following another clock.
 //!
 //! ```
 //! use weirdnet_dsp::{BiquadCoeffs, FilterKind, MultiBiquad};
@@ -19,6 +20,7 @@
 pub mod biquad;
 pub mod fade;
 pub mod level;
+pub mod resample;
 #[cfg(feature = "stretch")]
 pub mod stretch;
 

@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Added
+
+- `resample`: a streaming resampler (`Resampler`) with a fine ratio trim (`set_trim`) for following another clock. No allocation after construction.
+- `DspError::NoChannels`.
+
 ## [0.2.1] - 2026-12-02
 
 ### Fixed
